@@ -52,7 +52,7 @@
     >
 </div>
             
-            <h1 class="text-2xl sm:text-3xl font-bold text-center text-white mb-2">SMAN 1 TERUSAN NUNYAI</h1>
+            <h1 class="text-2xl sm:text-3xl font-bold text-center text-white mb-2">SMAN 1 TERUSAN NUNYAI XI</h1>
             <p class="text-slate-400 text-center text-sm sm:text-base mb-6">
                 Portal Asesmen • <span id="lobby-school-title" class="text-indigo-400 font-medium">Kelas XI</span>
             </p>
@@ -607,7 +607,7 @@
         let examConfig = { ...DEFAULT_CONFIG };
         let registeredParticipants = [];
         try {
-            const savedCfg = JSON.parse(localStorage.getItem('secure_exam_config'));
+            const savedCfg = JSON.parse(localStorage.getItem(storageKey('config')));
             if (savedCfg) examConfig = { ...DEFAULT_CONFIG, ...savedCfg };
         } catch (e) {}
 
@@ -623,29 +623,37 @@
         let allSessionsCache = [];
 
         // Inisialisasi Firebase untuk Sinkronisasi Ruang Admin Real-Time
-        const HARDCODED_FIREBASE_CONFIG = {
-             apiKey: "AIzaSyCxrP6UmY1LRijIywRNTzXRUCaRar0tS5Y",
-  authDomain: "terunaxi-cab2c.firebaseapp.com",
-  projectId: "terunaxi-cab2c",
-  storageBucket: "terunaxi-cab2c.firebasestorage.app",
-  messagingSenderId: "798637524302",
-  appId: "1:798637524302:web:f082331ce9b61efbca4a1f",
-  measurementId: "G-M1KPCH3PC7"
+        const FIREBASE_CONFIG_XI = {
+            apiKey: "AIzaSyCxrP6UmY1LRijIywRNTzXRUCaRar0tS5Y",
+            authDomain: "terunaxi-cab2c.firebaseapp.com",
+            projectId: "terunaxi-cab2c",
+            storageBucket: "terunaxi-cab2c.firebasestorage.app",
+            messagingSenderId: "798637524302",
+            appId: "1:798637524302:web:f082331ce9b61efbca4a1f",
+            measurementId: "G-M1KPCH3PC7"
         };
+
+        // PENYIMPANAN LOKAL KHUSUS KELAS XI
+        const STORAGE_PREFIX = 'terunaxi_xi_';
+        const storageKey = (key) => STORAGE_PREFIX + key;
 
         let db = null;
         let currentUser = null;
-        let appId = typeof __app_id !== 'undefined' ? __app_id : (localStorage.getItem('secure_exam_room_id') || 'smansaterunaxi-2026');
 
+        // ID ruang khusus Kelas XI
+        let appId = localStorage.getItem(storageKey('room_id')) || 'smansaterunaXI-2026';
+
+        // Selalu gunakan Firebase Kelas XI, jangan mengambil konfigurasi
+        // dari localStorage atau konfigurasi aplikasi lain.
         function getActiveFirebaseConfig() {
-            if (typeof __firebase_config !== 'undefined') {
-                return JSON.parse(__firebase_config);
-            }
+            return FIREBASE_CONFIG_XI;
+        }
+        
             if (HARDCODED_FIREBASE_CONFIG && HARDCODED_FIREBASE_CONFIG.apiKey) {
                 return HARDCODED_FIREBASE_CONFIG;
             }
             try {
-                const custom = localStorage.getItem('secure_exam_custom_firebase');
+                const custom = localStorage.getItem(storageKey('custom_firebase'));
                 if (custom) return JSON.parse(custom);
             } catch (e) {}
             return null;
@@ -693,7 +701,7 @@
                     updateServerStatusBadge(false);
                     return;
                 }
-                const app = initializeApp(cfg);
+                const app = initializeApp(cfg, 'teruna-xi');
                 const auth = getAuth(app);
                 db = getFirestore(app);
 
@@ -710,7 +718,7 @@
                 onSnapshot(configDocRef, (snap) => {
                     if (snap.exists()) {
                         examConfig = { ...DEFAULT_CONFIG, ...snap.data() };
-                        localStorage.setItem('secure_exam_config', JSON.stringify(examConfig));
+                        localStorage.setItem(storageKey('config'), JSON.stringify(examConfig));
                         applyConfigToUI();
                     }
                 });
@@ -721,7 +729,7 @@
                     const list = [];
                     snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
                     registeredParticipants = list;
-                    localStorage.setItem('secure_exam_participants', JSON.stringify(list));
+                    localStorage.setItem(storageKey('participants'), JSON.stringify(list));
                     renderRegisteredParticipantsTable();
                 });
 
@@ -735,9 +743,9 @@
 
                         // Jika perangkat siswa ini sedang terblokir dan admin membuka blokir dari jarak jauh
                         if (currentSessionDocId && docSnap.id === currentSessionDocId && data.status === 'ACTIVE' && data.remoteUnlockedAt) {
-                            const lastHandled = sessionStorage.getItem('last_remote_unlock');
+                            const lastHandled = sessionStorage.getItem(storageKey('last_remote_unlock'));
                             if (String(data.remoteUnlockedAt) !== String(lastHandled)) {
-                                sessionStorage.setItem('last_remote_unlock', String(data.remoteUnlockedAt));
+                                sessionStorage.setItem(storageKey('last_remote_unlock'), String(data.remoteUnlockedAt));
                                 applyRemoteUnlockOnStudent();
                             }
                         }
@@ -840,7 +848,7 @@
                 maxViolations: newMax
             };
 
-            localStorage.setItem('secure_exam_config', JSON.stringify(examConfig));
+            localStorage.setItem(storageKey('config'), JSON.stringify(examConfig));
             applyConfigToUI();
 
             if (db && currentUser) {
@@ -857,7 +865,7 @@
 
         window.resetDefaultSettings = async function () {
             examConfig = { ...DEFAULT_CONFIG };
-            localStorage.setItem('secure_exam_config', JSON.stringify(examConfig));
+            localStorage.setItem(storageKey('config')', JSON.stringify(examConfig));
             applyConfigToUI();
             if (db && currentUser) {
                 try {
@@ -872,7 +880,7 @@
         // =====================================================================
         function loadLocalParticipants() {
             try {
-                const saved = JSON.parse(localStorage.getItem('secure_exam_participants'));
+                const saved = JSON.parse(localStorage.getItem(storageKey('participants')));
                 if (Array.isArray(saved)) registeredParticipants = saved;
             } catch (e) {}
             renderRegisteredParticipantsTable();
@@ -906,7 +914,7 @@
         window.toggleWhitelistMode = async function () {
             const checked = document.getElementById('ctrl-strict-whitelist').checked;
             examConfig.strictWhitelist = checked;
-            localStorage.setItem('secure_exam_config', JSON.stringify(examConfig));
+            localStorage.setItem(storageKey('config'), JSON.stringify(examConfig));
             applyConfigToUI();
             if (db && currentUser) {
                 try {
@@ -930,7 +938,7 @@
                 registeredParticipants.push({ nis, name });
             }
 
-            localStorage.setItem('secure_exam_participants', JSON.stringify(registeredParticipants));
+            localStorage.setItem(storageKey('participants'), JSON.stringify(registeredParticipants));
             renderRegisteredParticipantsTable();
             nisInput.value = '';
             nameInput.value = '';
@@ -945,7 +953,7 @@
 
         window.removeParticipant = async function (nis) {
             registeredParticipants = registeredParticipants.filter(p => p.nis !== nis);
-            localStorage.setItem('secure_exam_participants', JSON.stringify(registeredParticipants));
+            localStorage.setItem(storageKey('participants'), JSON.stringify(registeredParticipants));
             renderRegisteredParticipantsTable();
 
             if (db && currentUser) {
@@ -959,7 +967,7 @@
         window.clearAllParticipants = async function () {
             const oldList = [...registeredParticipants];
             registeredParticipants = [];
-            localStorage.setItem('secure_exam_participants', JSON.stringify([]));
+            localStorage.setItem(storageKey('participants'), JSON.stringify([]));
             renderRegisteredParticipantsTable();
 
             if (db && currentUser) {
@@ -1025,7 +1033,7 @@
                         }
                     }
 
-                    localStorage.setItem('secure_exam_participants', JSON.stringify(registeredParticipants));
+                    localStorage.setItem(storageKey('participants'), JSON.stringify(registeredParticipants));
                     renderRegisteredParticipantsTable();
                     event.target.value = '';
                 } catch (err) {
@@ -1071,26 +1079,23 @@
         // KONEKSI SERVER PUSAT & RENDER TABEL MONITORING
         // =====================================================================
         window.saveServerConnection = function () {
-            const rawJson = document.getElementById('ctrl-firebase-json').value.trim();
-            const roomId = document.getElementById('ctrl-server-room-id').value.trim() || 'smansaterunaxi-2026';
-            localStorage.setItem('secure_exam_room_id', roomId);
+    const roomId = document.getElementById('ctrl-server-room-id').value.trim();
 
-            if (rawJson) {
-                try {
-                    let cleaned = rawJson.replace(/^[^{]*/, '').replace(/[^}]*$/, '');
-                    cleaned = cleaned.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":');
-                    cleaned = cleaned.replace(/,\s*}/g, '}');
-                    const parsed = JSON.parse(cleaned);
-                    if (parsed && parsed.apiKey) {
-                        localStorage.setItem('secure_exam_custom_firebase', JSON.stringify(parsed));
-                    }
-                } catch (e) {}
-            }
+    if (!roomId) {
+        alert('ID Ruang Server tidak boleh kosong!');
+        return;
+    }
 
-            const toast = document.getElementById('server-save-toast');
-            toast.classList.remove('hidden');
-            setTimeout(() => window.location.reload(), 1200);
-        };
+    // Simpan ID ruang khusus Kelas XI
+    localStorage.setItem(storageKey('room_id'), roomId);
+
+    const toast = document.getElementById('server-save-toast');
+    toast.classList.remove('hidden');
+
+    setTimeout(() => {
+        window.location.reload();
+    }, 1200);
+};
 
         window.copyMagicShareLink = function () {
             const url = window.location.href.split('#')[0];
@@ -1190,9 +1195,9 @@
             };
 
             if (status === 'BLOCKED') {
-                localStorage.setItem('secure_exam_blocked_state', JSON.stringify(payload));
+                localStorage.setItem(storageKey('blocked_state'), JSON.stringify(payload));
             } else {
-                localStorage.removeItem('secure_exam_blocked_state');
+                localStorage.removeItem(storageKey('blocked_state'));
             }
 
             if (db && currentUser && currentSessionDocId) {
@@ -1205,7 +1210,7 @@
 
         function checkPersistedBlock() {
             try {
-                const blockedRaw = localStorage.getItem('secure_exam_blocked_state');
+                const blockedRaw = localStorage.getItem(storageKey('blocked_state'));
                 if (blockedRaw) {
                     const data = JSON.parse(blockedRaw);
                     studentName = data.studentName || 'Peserta';
@@ -1412,7 +1417,7 @@
             violationCount = 0;
             examActive = true;
             isViolationModalOpen = false;
-            localStorage.removeItem('secure_exam_blocked_state');
+            localStorage.removeItem(storageKey('blocked_state'));
 
             document.getElementById('violation-counter').textContent = `0 / ${examConfig.maxViolations}`;
             document.getElementById('result-screen').classList.add('hidden');
@@ -1429,7 +1434,7 @@
         }
 
         window.resetAndReload = function () {
-            localStorage.removeItem('secure_exam_blocked_state');
+            localStorage.removeItem(storageKey('blocked_state'));
             window.location.reload();
         };
 
