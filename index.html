@@ -43,14 +43,14 @@
             <span>Setting</span>
         </button>
 
-         <div class="max-w-xl w-full bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-6 sm:p-8 mt-10 sm:mt-0">
+        <div class="max-w-xl w-full bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-6 sm:p-8 mt-10 sm:mt-0">
             <div class="flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-2xl overflow-hidden border border-indigo-500/30 bg-indigo-600/20">
-    <img 
-        src="https://yupras2.wordpress.com/wp-content/uploads/2026/11/logo2-removebg-preview.png?w=150"
-        alt="Logo Sekolah"
-        class="w-full h-full object-contain p-1"
-    >
-</div>
+                <img 
+                    src="https://yupras2.wordpress.com/wp-content/uploads/2026/11/logo2-removebg-preview.png?w=150"
+                    alt="Logo Sekolah"
+                    class="w-full h-full object-contain p-1"
+                >
+            </div>
             
             <h1 class="text-2xl sm:text-3xl font-bold text-center text-white mb-2">SMAN 1 TERUSAN NUNYAI XI</h1>
             <p class="text-slate-400 text-center text-sm sm:text-base mb-6">
@@ -66,7 +66,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Password Ujian</label>
-                    <input type="text" id="student-id" placeholder="Masukan Password" 
+                    <input type="text" id="student-id" placeholder="Masukkan Password..." 
                         class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-indigo-500 transition">
                 </div>
                 <div class="hidden">
@@ -93,7 +93,7 @@
 
             <!-- Pesan Error Validasi -->
             <div id="lobby-error" class="hidden bg-red-500/20 border border-red-500 text-red-300 text-sm rounded-xl p-3 mb-4 text-center">
-                Harap isi Nama Lengkap dan Nomor Induk terlebih dahulu!
+                Harap isi NISN dan Password Ujian terlebih dahulu!
             </div>
 
             <button onclick="startExam()" class="w-full bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2 text-base">
@@ -117,7 +117,7 @@
                 </button>
             </div>
             <p class="text-xs text-slate-400 mb-4">
-                Masukkan <strong>PIN Admin</strong>  (: <code class="text-amber-400"></code>).
+                Masukkan <strong>PIN Admin</strong> untuk membuka ruang kontrol & monitoring ujian.
             </p>
             <input type="password" id="control-login-pin" placeholder="Masukkan PIN..." 
                 class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm mb-3 focus:outline-none focus:border-indigo-500">
@@ -219,7 +219,7 @@
                     <table class="w-full text-left text-xs sm:text-sm">
                         <thead class="bg-slate-950/60 text-slate-400 uppercase text-[11px] border-b border-slate-700">
                             <tr>
-                                <th class="px-4 py-3">Peserta & NIS</th>
+                                <th class="px-4 py-3">NISN & Password</th>
                                 <th class="px-4 py-3">Status</th>
                                 <th class="px-4 py-3">Pelanggaran</th>
                                 <th class="px-4 py-3">Catatan Terakhir</th>
@@ -243,7 +243,7 @@
                 <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 class="text-sm font-semibold text-white">Kunci Login Khusus Peserta Terdaftar (Whitelist)</h3>
-                        <p class="text-xs text-slate-400">Jika aktif, siswa wajib menggunakan NIS & Nama yang ada di daftar bawah ini untuk masuk ujian.</p>
+                        <p class="text-xs text-slate-400">Jika aktif, siswa wajib menggunakan Password & NISN yang ada di daftar bawah ini untuk masuk ujian.</p>
                     </div>
                     <label class="inline-flex items-center cursor-pointer gap-2.5">
                         <input type="checkbox" id="ctrl-strict-whitelist" onchange="toggleWhitelistMode()" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
@@ -362,15 +362,15 @@
                     <h3 class="text-sm font-bold text-indigo-400 flex items-center gap-2">
                         <i class="fa-solid fa-circle-nodes"></i> Cara Menyatukan Semua HP Siswa ke Satu Server
                     </h3>
-                    <p>Konfigurasi Firebase proyek <strong>teruna-619dc</strong> sudah tertanam otomatis di dalam aplikasi ini. Anda juga dapat menyalin link berbagi atau mengganti ID ruang server di bawah ini.</p>
+                    <p>Konfigurasi Firebase proyek <strong>terunaxi-cab2c</strong> sudah tertanam otomatis di dalam aplikasi ini. Anda juga dapat menyalin link berbagi atau mengganti ID ruang server di bawah ini.</p>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Tempel Firebase Config (Opsional jika ingin mengganti server)
+                        Tempel Firebase Config JSON (Opsional jika ingin mengganti server)
                     </label>
                     <textarea id="ctrl-firebase-json" rows="6" placeholder='{
-  apiKey: "AIzaSyCxrP6UmY1LRijIywRNTzXRUCaRar0tS5Y",
+   apiKey: "AIzaSyCxrP6UmY1LRijIywRNTzXRUCaRar0tS5Y",
   authDomain: "terunaxi-cab2c.firebaseapp.com",
   projectId: "terunaxi-cab2c",
   storageBucket: "terunaxi-cab2c.firebasestorage.app",
@@ -422,7 +422,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span id="header-name" class="font-semibold text-xs sm:text-sm text-white">Peserta</span>
-                        <span id="header-id" class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-md border border-slate-700">NIS</span>
+                        <span id="header-id" class="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-md border border-slate-700">ID</span>
                     </div>
                     <p class="hidden">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Terhubung: <span id="header-url-label">smart.smansateruna.sch.id/assesmen/</span>
@@ -538,11 +538,11 @@
 
             <div class="bg-slate-900 border border-slate-700 rounded-xl p-5 mb-6 space-y-3 text-left text-sm">
                 <div class="flex justify-between">
-                    <span class="text-slate-400">Nama Peserta:</span>
+                    <span class="text-slate-400">NISN Peserta:</span>
                     <span id="res-name" class="font-semibold text-white">-</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-400">NIS / Nomor Peserta:</span>
+                    <span class="text-slate-400">Password Ujian:</span>
                     <span id="res-id" class="font-semibold text-white">-</span>
                 </div>
                 <div class="flex justify-between">
@@ -593,6 +593,10 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // PENYIMPANAN LOKAL KHUSUS KELAS XI (Dideklarasikan di awal sebelum digunakan)
+        const STORAGE_PREFIX = 'terunaxi_xi_';
+        const storageKey = (key) => STORAGE_PREFIX + key;
+
         // Konfigurasi Default Ruang Kontrol
         const DEFAULT_CONFIG = {
             schoolName: "SMAN 1 Teruna",
@@ -633,30 +637,22 @@
             measurementId: "G-M1KPCH3PC7"
         };
 
-        // PENYIMPANAN LOKAL KHUSUS KELAS XI
-        const STORAGE_PREFIX = 'terunaxi_xi_';
-        const storageKey = (key) => STORAGE_PREFIX + key;
-
         let db = null;
         let currentUser = null;
 
         // ID ruang khusus Kelas XI
         let appId = localStorage.getItem(storageKey('room_id')) || 'smansaterunaXI-2026';
 
-        // Selalu gunakan Firebase Kelas XI, jangan mengambil konfigurasi
-        // dari localStorage atau konfigurasi aplikasi lain.
+        // Mengambil konfigurasi Firebase aktif (custom jika diatur admin, atau default Kelas XI)
         function getActiveFirebaseConfig() {
-            return FIREBASE_CONFIG_XI;
-        }
-        
-            if (HARDCODED_FIREBASE_CONFIG && HARDCODED_FIREBASE_CONFIG.apiKey) {
-                return HARDCODED_FIREBASE_CONFIG;
-            }
             try {
                 const custom = localStorage.getItem(storageKey('custom_firebase'));
-                if (custom) return JSON.parse(custom);
+                if (custom) {
+                    const parsed = JSON.parse(custom);
+                    if (parsed && parsed.apiKey) return parsed;
+                }
             } catch (e) {}
-            return null;
+            return FIREBASE_CONFIG_XI;
         }
 
         // Menyelaraskan tampilan dengan konfigurasi terbaru
@@ -680,12 +676,14 @@
             const ctrlMax = document.getElementById('ctrl-max-violations');
             const ctrlWhite = document.getElementById('ctrl-strict-whitelist');
             const whiteLabel = document.getElementById('whitelist-status-label');
+            const ctrlRoomId = document.getElementById('ctrl-server-room-id');
 
             if (ctrlSchool) ctrlSchool.value = examConfig.schoolName;
             if (ctrlPin) ctrlPin.value = examConfig.proctorPin;
             if (ctrlUrl) ctrlUrl.value = examConfig.examUrl;
             if (ctrlDur) ctrlDur.value = examConfig.durationMinutes;
             if (ctrlMax) ctrlMax.value = examConfig.maxViolations;
+            if (ctrlRoomId) ctrlRoomId.value = appId;
             if (ctrlWhite) ctrlWhite.checked = !!examConfig.strictWhitelist;
             if (whiteLabel) {
                 whiteLabel.textContent = examConfig.strictWhitelist ? "Aktif (Hanya Terdaftar)" : "Nonaktif (Bebas)";
@@ -865,7 +863,7 @@
 
         window.resetDefaultSettings = async function () {
             examConfig = { ...DEFAULT_CONFIG };
-            localStorage.setItem(storageKey('config')', JSON.stringify(examConfig));
+            localStorage.setItem(storageKey('config'), JSON.stringify(examConfig));
             applyConfigToUI();
             if (db && currentUser) {
                 try {
@@ -983,9 +981,9 @@
         window.downloadTemplateExcel = function () {
             if (typeof XLSX === 'undefined') return;
             const rows = [
-                { "NIS": "2026001", "Nama Lengkap": "Ahmad Fauzan" },
-                { "NIS": "2026002", "Nama Lengkap": "Siti Nurhaliza" },
-                { "NIS": "2026003", "Nama Lengkap": "Budi Santoso" }
+                { "Password": "PASS001", "NISN": "0081234561" },
+                { "Password": "PASS002", "NISN": "0081234562" },
+                { "Password": "PASS003", "NISN": "0081234563" }
             ];
             const ws = XLSX.utils.json_to_sheet(rows);
             ws['!cols'] = [{ wch: 18 }, { wch: 35 }];
@@ -1018,7 +1016,7 @@
                         }
 
                         if (!nis || !name) continue;
-                        if (nis.toLowerCase() === 'nis' || nis.toLowerCase() === 'no') continue;
+                        if (['nis', 'password', 'no'].includes(nis.toLowerCase())) continue;
 
                         const existingIdx = registeredParticipants.findIndex(p => p.nis.toLowerCase() === nis.toLowerCase());
                         if (existingIdx >= 0) {
@@ -1047,10 +1045,10 @@
             if (typeof XLSX === 'undefined') return;
             const rows = registeredParticipants.map((p, idx) => ({
                 "No": idx + 1,
-                "NIS": p.nis,
-                "Nama Lengkap": p.name
+                "Password": p.nis,
+                "NISN": p.name
             }));
-            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ "No": "", "NIS": "", "Nama Lengkap": "" }]);
+            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ "No": "", "Password": "", "NISN": "" }]);
             ws['!cols'] = [{ wch: 6 }, { wch: 18 }, { wch: 35 }];
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Data_Peserta");
@@ -1061,8 +1059,8 @@
             if (typeof XLSX === 'undefined') return;
             const rows = allSessionsCache.map((s, idx) => ({
                 "No": idx + 1,
-                "NIS": s.studentId || '-',
-                "Nama Peserta": s.studentName || '-',
+                "Password": s.studentId || '-',
+                "NISN": s.studentName || '-',
                 "Status": s.status || '-',
                 "Jumlah Pelanggaran": s.violations || 0,
                 "Catatan Terakhir": s.lastReason || '-',
@@ -1079,23 +1077,35 @@
         // KONEKSI SERVER PUSAT & RENDER TABEL MONITORING
         // =====================================================================
         window.saveServerConnection = function () {
-    const roomId = document.getElementById('ctrl-server-room-id').value.trim();
+            const roomId = document.getElementById('ctrl-server-room-id').value.trim();
+            const customJsonRaw = document.getElementById('ctrl-firebase-json').value.trim();
 
-    if (!roomId) {
-        alert('ID Ruang Server tidak boleh kosong!');
-        return;
-    }
+            if (!roomId) {
+                alert('ID Ruang Server tidak boleh kosong!');
+                return;
+            }
 
-    // Simpan ID ruang khusus Kelas XI
-    localStorage.setItem(storageKey('room_id'), roomId);
+            if (customJsonRaw) {
+                try {
+                    const parsed = JSON.parse(customJsonRaw);
+                    if (!parsed.apiKey) throw new Error('apiKey tidak ditemukan');
+                    localStorage.setItem(storageKey('custom_firebase'), JSON.stringify(parsed));
+                } catch (err) {
+                    alert('Format JSON Firebase Config tidak valid! Pastikan menggunakan tanda kutip ganda (").');
+                    return;
+                }
+            }
 
-    const toast = document.getElementById('server-save-toast');
-    toast.classList.remove('hidden');
+            // Simpan ID ruang khusus Kelas XI
+            localStorage.setItem(storageKey('room_id'), roomId);
 
-    setTimeout(() => {
-        window.location.reload();
-    }, 1200);
-};
+            const toast = document.getElementById('server-save-toast');
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                window.location.reload();
+            }, 1200);
+        };
 
         window.copyMagicShareLink = function () {
             const url = window.location.href.split('#')[0];
@@ -1140,7 +1150,7 @@
                 }
 
                 const unlockBtn = s.status === 'BLOCKED'
-                    ? `<button onclick="remoteUnlockStudent('${s.docId}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><i class="fa-solid fa-unlock mr-1"></i> Buka Blokir</button>`
+                    ? `<button onclick="remoteUnlockStudent('${escapeHtml(s.docId)}')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition"><i class="fa-solid fa-unlock mr-1"></i> Buka Blokir</button>`
                     : `<span class="text-xs text-slate-500">-</span>`;
 
                 return `
@@ -1228,7 +1238,7 @@
             const errorBox = document.getElementById('lobby-error');
 
             if (!nameInput || !idInput) {
-                errorBox.textContent = "Harap isi Nama Lengkap dan Nomor Induk terlebih dahulu!";
+                errorBox.textContent = "Harap isi NISN dan Password Ujian terlebih dahulu!";
                 errorBox.classList.remove('hidden');
                 return;
             }
@@ -1239,7 +1249,7 @@
                     p => p.nis.toLowerCase() === idInput.toLowerCase() && p.name.toLowerCase() === nameInput.toLowerCase()
                 );
                 if (!matched) {
-                    errorBox.textContent = "Akses Ditolak: Nama dan NIS Anda tidak cocok dengan daftar peserta ujian terdaftar!";
+                    errorBox.textContent = "Akses Ditolak: NISN dan Password Anda tidak cocok dengan daftar peserta ujian terdaftar!";
                     errorBox.classList.remove('hidden');
                     return;
                 }
@@ -1443,7 +1453,8 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
         }
 
         // Sensor Anti-Curang (Fullscreen, Pindah Tab, Shortcut, Klik Kanan)
